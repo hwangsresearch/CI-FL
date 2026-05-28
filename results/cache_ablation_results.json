@@ -1,0 +1,101 @@
+{
+  "distance_metric": {
+    "cosine": {
+      "auroc": 0.8204958924670988,
+      "f1": 0.4151696606786427,
+      "comm_mb": 5.21875,
+      "avg_hit_rate": 0.6288888888888889,
+      "elapsed_min": 419.082294634978
+    },
+    "l2": {
+      "auroc": 0.8148820680917848,
+      "f1": 0.40994419076610855,
+      "comm_mb": 14.0625,
+      "avg_hit_rate": 0.0,
+      "elapsed_min": 416.1232134302457
+    },
+    "l1": {
+      "auroc": 0.8148820680917848,
+      "f1": 0.40994419076610855,
+      "comm_mb": 14.0625,
+      "avg_hit_rate": 0.0,
+      "elapsed_min": 411.5841345628103
+    }
+  },
+  "ema_alpha": {
+    "0.1": {
+      "auroc": 0.819829930964601,
+      "f1": 0.41038442336495257,
+      "comm_mb": 5.46875,
+      "avg_hit_rate": 0.6111111111111112,
+      "elapsed_min": 362.23426144917806
+    },
+    "0.3": {
+      "auroc": 0.8204958924670988,
+      "f1": 0.4151696606786427,
+      "comm_mb": 5.21875,
+      "avg_hit_rate": 0.6288888888888889,
+      "elapsed_min": 366.92550356785455
+    },
+    "0.5": {
+      "auroc": 0.8177864394577397,
+      "f1": 0.41061592388582874,
+      "comm_mb": 5.21875,
+      "avg_hit_rate": 0.6288888888888889,
+      "elapsed_min": 345.6591521501541
+    },
+    "0.7": {
+      "auroc": 0.8147644218957599,
+      "f1": 0.40243284338570706,
+      "comm_mb": 3.84375,
+      "avg_hit_rate": 0.7266666666666667,
+      "elapsed_min": 344.7479403098424
+    }
+  },
+  "eviction": {
+    "age_only": {
+      "config": {
+        "eviction_age_weight": 1.0,
+        "eviction_novelty_weight": 0.0
+      },
+      "auroc": 0.8206573504120978,
+      "f1": 0.414,
+      "comm_mb": 5.3125,
+      "avg_hit_rate": 0.6222222222222222,
+      "elapsed_min": 343.1806009133657
+    },
+    "novelty_only": {
+      "config": {
+        "eviction_age_weight": 0.0,
+        "eviction_novelty_weight": 1.0
+      },
+      "auroc": 0.8196161051836441,
+      "f1": 0.4124124124124124,
+      "comm_mb": 5.21875,
+      "avg_hit_rate": 0.6288888888888889,
+      "elapsed_min": 331.6937251329422
+    },
+    "balanced": {
+      "config": {
+        "eviction_age_weight": 0.5,
+        "eviction_novelty_weight": 0.5
+      },
+      "auroc": 0.8202035722274306,
+      "f1": 0.4124124124124124,
+      "comm_mb": 5.1875,
+      "avg_hit_rate": 0.6311111111111111,
+      "elapsed_min": 332.7273213982582
+    },
+    "default": {
+      "config": {
+        "eviction_age_weight": 0.7,
+        "eviction_novelty_weight": 0.3
+      },
+      "auroc": 0.8204958924670988,
+      "f1": 0.4151696606786427,
+      "comm_mb": 5.21875,
+      "avg_hit_rate": 0.6288888888888889,
+      "elapsed_min": 332.9629600683848
+    }
+  }
+}

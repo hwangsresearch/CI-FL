@@ -1,0 +1,61 @@
+# CI-FL Default Configuration
+
+data:
+  raw_dir: "data/3.1"
+  processed_dir: "data/processed"
+  tasks: ["mortality", "sepsis", "deterioration"]
+  observation_window: 24  # hours
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  name: "clinical_transformer"
+  d_input: 28          # number of input features (vitals + labs + static)
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  d_ff: 256
+  dropout: 0.1
+  max_seq_len: 48      # max time steps
+
+lora:
+  r: 4
+  alpha: 16
+  dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+
+fl:
+  num_rounds: 100
+  local_epochs: 3
+  local_lr: 0.001
+  local_batch_size: 64
+  aggregation: "weighted_avg"  # weighted by num_samples
+
+cache:
+  capacity: 20
+  similarity_threshold: 0.2   # tau (cosine distance)
+  ema_alpha: 0.3              # cache hit EMA update factor
+  eviction_age_weight: 0.7    # alpha in eviction score
+  eviction_novelty_weight: 0.3  # beta in eviction score
+  sync_interval: 5            # rounds between forced sync
+  novelty_threshold: 0.5      # significant update threshold
+  distance_metric: "cosine"   # cosine, l2, l1
+
+edge_servers:
+  - name: "Edge-Medical"
+    clients: ["Medical_Intensive_Care_Unit_MICU", "Medical_Surgical_Intensive_Care_Unit_MICU_SICU", "Coronary_Care_Unit_CCU"]
+  - name: "Edge-Surgical"
+    clients: ["Surgical_Intensive_Care_Unit_SICU", "Cardiac_Vascular_Intensive_Care_Unit_CVICU", "Trauma_SICU_TSICU"]
+  - name: "Edge-Neuro"
+    clients: ["Neuro_Surgical_Intensive_Care_Unit_Neuro_SICU", "Neuro_Intermediate", "Neuro_Stepdown"]
+
+evaluation:
+  metrics: ["auroc", "accuracy", "f1", "precision", "recall"]
+  log_interval: 1        # log every N rounds
+  checkpoint_interval: 10
+
+training:
+  seed: 42
+  device: "cuda"
+  num_workers: 4
